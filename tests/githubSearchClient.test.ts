@@ -40,7 +40,7 @@ describe("GitHubSearchClient", () => {
     nock("https://api.github.com")
       .get(/\/search\/repositories/)
       .query(true)
-      .reply(200, createResponse(1));
+      .reply(200, createResponse(1, 1));
 
     const result = await client.search("repositories", "test");
 
@@ -54,22 +54,23 @@ describe("GitHubSearchClient", () => {
     nock("https://api.github.com")
       .get(/\/search\/code/)
       .query(q => q.page === "1")
-      .reply(200, createResponse(100))
+      .reply(200, createResponse(100, 250))
       .get(/\/search\/code/)
       .query(q => q.page === "2")
-      .reply(200, createResponse(100))
+      .reply(200, createResponse(100, 250))
       .get(/\/search\/code/)
       .query(q => q.page === "3")
-      .reply(200, createResponse(100));
+      .reply(200, createResponse(100, 250));
 
     const result = await client.searchAll("code", "repo:nodejs/node", { maxItems: 180 });
 
     expect(result.items).toHaveLength(180);
   });
 
-  it("retries when hitting rate limits with Retry-After header", async () => {
+  it(
+    "retries when hitting rate limits with Retry-After header",
+    async () => {
     const client = new GitHubSearchClient({ token });
-    vi.useFakeTimers();
 
     const scope = nock("https://api.github.com")
       .get(/\/search\/issues/)
@@ -77,21 +78,20 @@ describe("GitHubSearchClient", () => {
       .reply(403, {}, { "Retry-After": "2" })
       .get(/\/search\/issues/)
       .query(true)
-      .reply(200, createResponse(2));
+        .reply(200, createResponse(2, 2));
 
-    const promise = client.search("issues", "repo:vercel/next.js is:open");
-
-    await vi.advanceTimersByTimeAsync(2000);
-    const result = await promise;
+      const result = await client.search("issues", "repo:vercel/next.js is:open");
 
     expect(result.items).toHaveLength(2);
     expect(scope.isDone()).toBe(true);
-  });
+    },
+    10_000
+  );
 });
 
-function createResponse(items: number) {
+function createResponse(items: number, totalCount = items) {
   return {
-    total_count: 250,
+    total_count: totalCount,
     incomplete_results: false,
     items: Array.from({ length: items }, (_, index) => ({ id: index + 1 }))
   };

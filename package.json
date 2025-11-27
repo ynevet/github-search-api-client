@@ -1,5 +1,5 @@
 {
-  "name": "@yneve/github-search-api-client",
+  "name": "@ynevet/github-search-api-client",
   "version": "1.0.0",
   "description": "State-of-the-art GitHub Search API client with automatic pagination, rate-limit safety, and TypeScript typings.",
   "license": "ISC",
@@ -43,7 +43,6 @@
   },
   "devDependencies": {
     "@types/node": "^22.9.0",
-    "@types/nock": "^13.3.5",
     "nock": "^13.5.4",
     "tsup": "^8.1.2",
     "tsx": "^4.16.5",

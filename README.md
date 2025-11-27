@@ -32,15 +32,15 @@ Store the token as `GITHUB_TOKEN` in your shell or `.env` file (not committed).
 ## Installation
 
 ```bash
-npm install @yneve/github-search-api-client
+npm install @ynevet/github-search-api-client
 # or
-yarn add @yneve/github-search-api-client
+yarn add @ynevet/github-search-api-client
 ```
 
 ## Quick start
 
 ```ts
-import { GitHubSearchClient } from "@yneve/github-search-api-client";
+import { GitHubSearchClient } from "@ynevet/github-search-api-client";
 
 const client = new GitHubSearchClient({ token: process.env.GITHUB_TOKEN! });
 
