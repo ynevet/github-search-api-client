@@ -1,6 +1,6 @@
 {
   "name": "@yneve/github-search-api-client",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "State-of-the-art GitHub Search API client with automatic pagination, rate-limit safety, and TypeScript typings.",
   "license": "ISC",
   "author": "Yneve",
