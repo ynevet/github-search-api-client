@@ -1,0 +1,4 @@
+repositories|language:typescript stars:>20000|50
+code|language:javascript repo:nodejs/node path:lib|75
+issues|repo:vercel/next.js label:bug state:open|40
+

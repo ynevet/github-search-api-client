@@ -1,0 +1,53 @@
+{
+  "name": "@yneve/github-search-api-client",
+  "version": "0.1.0",
+  "description": "State-of-the-art GitHub Search API client with automatic pagination, rate-limit safety, and TypeScript typings.",
+  "license": "ISC",
+  "author": "Yneve",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --dts --format cjs,esm --clean",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "examples:repos": "tsx examples/search-repositories.ts",
+    "examples:batch": "tsx examples/batch-from-file.ts",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "github",
+    "search",
+    "api",
+    "client",
+    "typescript",
+    "axios"
+  ],
+  "dependencies": {
+    "axios": "^1.7.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "@types/nock": "^13.3.5",
+    "nock": "^13.5.4",
+    "tsup": "^8.1.2",
+    "tsx": "^4.16.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.4"
+  }
+}
