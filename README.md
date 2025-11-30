@@ -135,5 +135,5 @@ Tests use `vitest` + `nock`, run quickly, and do not hit the real API.
 
 ## License
 
-ISC © Yneve
+ISC © ynevet
 
